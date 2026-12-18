@@ -1,0 +1,8 @@
+streamlit
+cadquery==2.8.0
+plotly
+numpy
+reportlab
+pyodbc
+pypdf
+pandas
