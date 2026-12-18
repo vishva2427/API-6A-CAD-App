@@ -18,7 +18,7 @@ def get_flange_types():
 
         cursor.execute("""
             SELECT flange_type_code
-            FROM dbo.flange_type_master
+            FROM flange_type_master
             WHERE is_active = 1
             ORDER BY flange_type_code
         """)
@@ -51,7 +51,7 @@ def get_pressure_ratings():
 
         cursor.execute("""
             SELECT pressure_psi
-            FROM dbo.pressure_master
+            FROM pressure_master
             WHERE is_active = 1
             ORDER BY pressure_psi
         """)
@@ -86,7 +86,7 @@ def get_flange_styles():
             SELECT
                 flange_style_code,
                 description
-            FROM dbo.flange_style_master
+            FROM flange_style_master
             WHERE is_active = 1
             ORDER BY flange_style_id
         """)
@@ -131,12 +131,12 @@ def get_available_sizes(
             SELECT DISTINCT
                 d.nominal_size
 
-            FROM dbo.flange_dimensions d
+            FROM flange_dimensions d
 
-            INNER JOIN dbo.flange_type_master ft
+            INNER JOIN flange_type_master ft
                 ON d.flange_type_id = ft.flange_type_id
 
-            INNER JOIN dbo.flange_style_master fs
+            INNER JOIN flange_style_master fs
                 ON d.flange_style_id = fs.flange_style_id
 
             WHERE ft.flange_type_code = ?
@@ -186,12 +186,12 @@ def get_flange_dimensions(
         cursor.execute("""
             SELECT d.*
 
-            FROM dbo.flange_dimensions d
+            FROM flange_dimensions d
 
-            INNER JOIN dbo.flange_type_master ft
+            INNER JOIN flange_type_master ft
                 ON d.flange_type_id = ft.flange_type_id
 
-            INNER JOIN dbo.flange_style_master fs
+            INNER JOIN flange_style_master fs
                 ON d.flange_style_id = fs.flange_style_id
 
             WHERE ft.flange_type_code = ?
@@ -263,12 +263,12 @@ def get_available_pressures(
             SELECT DISTINCT
                 d.pressure_psi
 
-            FROM dbo.flange_dimensions d
+            FROM flange_dimensions d
 
-            INNER JOIN dbo.flange_type_master ft
+            INNER JOIN flange_type_master ft
                 ON d.flange_type_id = ft.flange_type_id
 
-            INNER JOIN dbo.flange_style_master fs
+            INNER JOIN flange_style_master fs
                 ON d.flange_style_id = fs.flange_style_id
 
             WHERE ft.flange_type_code = ?
